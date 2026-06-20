@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Какой ты сегодня Каша?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body>
+    <!-- Фоновые картинки для анимации по отдельности -->
+    <img src="img/pic6.png" class="bg-pic pic-1" alt="meme">
+    <img src="img/pic2.png" class="bg-pic pic-2" alt="meme">
+    <img src="img/pic3.png" class="bg-pic pic-3" alt="meme">
+    <img src="img/pic4.png" class="bg-pic pic-4" alt="meme">
+    <img src="img/pic5.png" class="bg-pic pic-5" alt="meme">
+    <img src="img/pic2.png" class="bg-pic pic-6" alt="meme">
+    <img src="img/pic7.png" class="bg-pic pic-7" alt="meme">
+    <img src="img/pic4.png" class="bg-pic pic-8" alt="meme">
+    <img src="img/pic5.png" class="bg-pic pic-9" alt="meme">
+    <img src="img/pic6.png" class="bg-pic pic-10" alt="meme">
+    <img src="img/pic7.png" class="bg-pic pic-11" alt="meme">
+    <img src="img/pic1.png" class="bg-pic pic-12" alt="meme">
+    <img src="img/pic1.png" class="bg-pic pic-13" alt="meme">
+    <img src="img/pic3.png" class="bg-pic pic-14" alt="meme">
+
+    <div class="container">
+        <!-- Дальше твой старый код карточки без изменений -->
+
+    <div class="container">
+        <!-- Приветственный экран -->
+        <div id="start-screen" class="card">
+            <h1>Какой ты сегодня Каша?</h1>
+            <p class="subtitle">Короткий тест на то, сколько людей ты готов забанить прямо сейчас.</p>
+            <button id="start-btn" class="btn">Кликай!</button>
+        </div>
+
+        <!-- Экран теста -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="progress-bar">
+                <div id="progress" style="width: 20%;"></div>
+            </div>
+            <div class="question-number">Вопрос <span id="current-q">1</span> из 5</div>
+            <h2 id="question-text">Текст вопроса</h2>
+            <div id="answers-container" class="answers-grid">
+                <!-- Кнопки ответов будут генерироваться через JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

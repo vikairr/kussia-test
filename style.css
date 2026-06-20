@@ -1,0 +1,321 @@
+/* ==========================================
+   1. ОБЩИЕ НАСТРОЙКИ СТРАНИЦЫ И ТЕМЫ
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fff5ed; 
+    color: #4a3b32;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Выстраивает контент строго друг под другом */
+    justify-content: center; /* Выравнивает по вертикали */
+    align-items: center; /* Выравнивает по горизонтали */
+    padding: 40px 20px; 
+    position: relative;
+    overflow-y: auto; /* Вертикальная прокрутка разрешена */
+    transition: background-color 0.8s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    z-index: 10; /* Карточка лежит поверх фоновых картинок */
+}
+
+/* Белые карточки окон */
+.card {
+    background: #fdfcf7;
+    border: 3px solid #ffd8be;
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(235, 180, 143, 0.2);
+    transition: all 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   2. МЕМЫ НА ФОНЕ (ГЛАВНАЯ СТРАНИЦА)
+   ========================================== */
+.bg-pic {
+    position: absolute;
+    z-index: 1; /* Подняты, чтобы мышка их нащупывала */
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.bg-pic:hover {
+    transform: scale(1.15); /* Увеличение отдельного мема на 15% */
+}
+
+/* Точные координаты и увеличенные размеры мемов */
+.pic-1  { left: 10%; top: 12%; width: 125px; } 
+.pic-2  { left: 85%; top: 12%; width: 140px; } 
+.pic-3  { left: 5%;  top: 48%; width: 120px; } 
+.pic-4  { left: 92%; top: 52%; width: 155px; } 
+.pic-5  { left: 13%; top: 85%; width: 135px; } 
+.pic-6  { left: 50%; top: 85%; width: 140px; transform: translateX(-50%); } 
+.pic-7  { left: 85%; top: 78%; width: 140px; } 
+.pic-8  { left: 24%; top: 10%; width: 130px; } 
+.pic-9  { left: 54%; top: 8%;  width: 145px; } 
+.pic-10 { left: 68%; top: 22%; width: 125px; } 
+.pic-11 { left: 18%; top: 49%; width: 135px; } 
+.pic-12 { left: 0%;  top: 88%; width: 130px; } 
+.pic-13 { left: 33%; top: 84%; width: 130px; } 
+.pic-14 { left: 67%; top: 82%; width: 130px; } 
+
+.pic-6:hover { transform: translateX(-50%) scale(1.15); }
+
+/* ==========================================
+   3. ТЕКСТЫ И КНОПКИ ТЕСТА
+   ========================================== */
+h1 {
+    font-size: 2.2rem;
+    color: #e05f97;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    line-height: 1.4;
+    color: #5c4d44;
+}
+
+.subtitle {
+    color: #8c786c;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.question-number {
+    font-size: 0.9rem;
+    color: #f28482;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #f7ede2;
+    border-radius: 5px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    background: linear-gradient(90deg, #f28482, #84a59d);
+    transition: width 0.4s ease;
+}
+
+.answers-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Главные кнопки */
+.btn {
+    background: #1bd56c;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(27, 213, 108, 0.3);
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #16bc5e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(27, 213, 108, 0.5);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Кнопки вариантов ответа */
+.answer-btn {
+    background: #fffbfa;
+    border: 2px solid #f7ede2;
+    color: #5c4d44;
+    padding: 18px 22px;
+    font-size: 1rem;
+    text-align: left;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+    font-weight: 500;
+    width: 100%;
+}
+
+.answer-btn:hover {
+    background: #f7ede2;
+    border-color: #f28482;
+    color: #3d312a;
+    transform: translateX(4px);
+}
+
+/* Индивидуальное увеличение заголовков вердикта */
+h1:hover { transform: scale(1.05); }
+h2:hover { transform: scale(1.04); }
+#result-desc:hover { transform: scale(1.02); }
+
+h1, h2, #result-desc {
+    transition: transform 0.25s ease;
+    display: inline-block;
+    width: 100%;
+}
+
+/* ==========================================
+   4. ЭЛЕМЕНТЫ СТРАНИЦЫ ВЕРДИКТА (РЕЗУЛЬТАТЫ)
+   ========================================== */
+.result-card h2 {
+    font-size: 2rem;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.img-wrapper {
+    width: 45%;
+    margin: 0 auto 12px auto; 
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid #ffd8be;
+    background-color: #fff;
+}
+
+#result-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.img-wrapper:hover #result-img {
+    transform: scale(1.08);
+}
+
+#result-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #6e5d53;
+    margin-bottom: 30px;
+}
+
+/* Прыгающая стрелочка-подсказка (сделали меньше) */
+.scroll-hint {
+    margin-top: 15px;
+    font-size: 0.70em; /* Уменьшили размер шрифта с 0.9rem до 0.75rem */
+    color: #a39085;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px; /* Немного сжали расстояние между буквами */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+
+.scroll-hint .arrow {
+    font-size: 1.2rem;
+    animation: bounceArrow 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes bounceArrow {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(5px); }
+}
+
+/* ==========================================
+   5. ТЕКСТОВЫЙ ФОН 88 (СТРАНИЦА РЕЗУЛЬТАТОВ)
+   ========================================== */
+.res-text {
+    position: fixed; /* Привязаны к экрану, не уплывают */
+    z-index: -1; /* За карточкой вердикта */
+    font-size: 5rem; 
+    font-weight: 900; 
+    color: #4a3b32; 
+    opacity: 0.06; 
+    user-select: none; 
+    pointer-events: none; 
+}
+
+/* Хаотичный асимметричный разброс цифр 88 */
+.r-txt-1  { left: 8%;   top: 10%;  transform: rotate(-15deg); }
+.r-txt-2  { left: 26%;  top: 7%;   transform: rotate(10deg); font-size: 5.5rem; }
+.r-txt-3  { left: 52%;  top: 12%;  transform: rotate(-5deg); }
+.r-txt-4  { left: 84%;  top: 8%;   transform: rotate(20deg); font-size: 4.5rem; }
+.r-txt-5  { left: 4%;   top: 42%;  transform: rotate(8deg); }
+.r-txt-6  { left: 72%;  top: 25%;  transform: rotate(-25deg); }
+.r-txt-7  { left: 90%;  top: 48%;  transform: rotate(15deg); font-size: 6rem; }
+.r-txt-8  { left: 2%;   top: 78%;  transform: rotate(-12deg); }
+.r-txt-9  { left: 18%;  top: 86%;  transform: rotate(18deg); }
+.r-txt-10 { left: 36%;  top: 82%;  transform: rotate(-8deg); font-size: 5.5rem; }
+.r-txt-11 { left: 52%;  top: 88%;  transform: rotate(5deg); }
+.r-txt-12 { left: 68%;  top: 80%;  transform: rotate(-20deg); }
+.r-txt-13 { left: 86%;  top: 84%;  transform: rotate(12deg); }
+.r-txt-14 { left: 48%;  top: 4%;   transform: rotate(-10deg); }
+
+/* ==========================================
+   6. ПАСХАЛКА-ПОДПИСЬ И МОБИЛЬНАЯ АДАПТИВНОСТЬ
+   ========================================== */
+.easter-egg {
+    font-size: 0.85rem;
+    color: #a39085;
+    text-align: center;
+    line-height: 1.4;
+    width: 100%;
+    margin-top: 40px; /* Естественный отступ под карточку */
+    margin-bottom: 20px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 25px 20px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+    .answer-btn {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+    }
+}
